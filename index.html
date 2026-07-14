@@ -192,6 +192,9 @@
   .shots img{width:100%; display:block; aspect-ratio:1; object-fit:cover}
   .duo img{width:100%; display:block; aspect-ratio:4/3; object-fit:cover}
   .shots figcaption,.duo figcaption{font-family:var(--mono); font-size:11.5px; color:var(--muted); padding:10px 13px; border-top:1px solid var(--line); background:var(--bg-2)}
+  .pgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:6px}
+  .pgrid figure{margin:0; background:oklch(1 0 0 / 0.97); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .pgrid img{width:100%; display:block; aspect-ratio:4/3; object-fit:cover}
 
   .verdictbox{background:var(--bg-2); border:1px solid var(--line-strong); border-radius:20px; padding:38px}
   .verdictbox .big{font-size:clamp(24px,3.4vw,34px); font-weight:900; letter-spacing:-0.02em; margin:0 0 18px}
@@ -228,7 +231,7 @@
 <header class="hero"><div class="wrap">
   <div class="kicker">Разбор ниши Amazon US · Private Label · ТЗ на продукт</div>
   <h1>Bookshelf for Kids: не полка, <span class="go">а станция чтения и творчества.</span></h1>
-  <p class="lede">Спрос в нише вырос на 214% за год, при этом главная претензия покупателя одна и та же на всех ценах: «мал, книг влезает мало». Мы решаем ёмкость честной крупной геометрией и добавляем то, чего почти ни у кого нет: интегрированную меловую доску, которая превращает пассивную полку в предмет ежедневного использования. Один предмет закрывает три задачи родителя: витрина книг, уборка игрушек, творчество.</p>
+  <p class="lede">Спрос в нише вырос на 214% за год, при этом главная претензия покупателя одна и та же на всех ценах: «мал, книг влезает мало». Мы снимаем её честными габаритами и добавляем то, чего почти ни у кого нет: сменный активити-модуль под возраст ребёнка (магнитная доска со словами, шестерни, головоломки), который превращает пассивную полку в предмет ежедневного использования. Один предмет закрывает три задачи родителя: витрина книг, уборка игрушек, развитие.</p>
   <div class="metarow">
     <div><span class="n o">MAYBE&rarr;<span class="g">GO</span></span><span class="l">вердикт: только премиум-коридор</span></div>
     <div><span class="n">45</span><span class="l">ASIN в нише</span></div>
@@ -595,82 +598,63 @@
 <!-- CONCEPT -->
 <section id="concept"><div class="wrap">
   <p class="eyebrow">Концепция продукта · ТЗ</p>
-  <h2>STEADYNEST Story Studio</h2>
-  <p class="sub">Книжная витрина Montessori, меловая станция творчества и хранение игрушек в одном предмете из массива дерева. Позиционирование: верх среднего сегмента, $89&ndash;99.</p>
+  <h2>STEADYNEST Story Nook</h2>
+  <p class="sub">Одна компактная платформа из массива берёзы: книжная витрина Montessori + хранение игрушек + сменный активити-модуль под возраст. Не единичный товар, а система из двух SKU на общей конструкции.</p>
   <div class="concept">
-    <div class="cname">STEADYNEST · Story Studio</div>
-    <p class="uvp">Полка, которую ребенок открывает каждый день: читает, рисует, убирает игрушки. Три задачи родителя в одном предмете.</p>
+    <div class="cname">STEADYNEST · Story Nook</div>
+    <p class="uvp">Полка, которую ребёнок открывает каждый день: читает, играет, убирает игрушки. Модуль подбираем под фактический возраст.</p>
     <div class="spec">
       <div class="block">
-        <h4>Конструкция</h4>
+        <h4>Ядро платформы (общее для обоих SKU)</h4>
         <ul>
-          <li><b>Массив березы</b>, скругленные края, скрытый крепеж</li>
-          <li><b>3 яруса</b> front-facing витрины, глубокие карманы, <b>40+ книг</b></li>
-          <li><b>Интегрированная меловая доска</b> (матовая, безопасная)</li>
-          <li><b>2&ndash;3 нижних ящика</b> из плотного холста для игрушек</li>
-          <li><b>Карман для мелков</b> с губкой-стирателем на борту</li>
-          <li>Широкое устойчивое основание, анти-тип анкер, <b>ASTM F963</b></li>
+          <li><b>Массив берёзы</b>, компактный низкий силуэт, скруглённые края, скрытый крепёж</li>
+          <li><b>2 яруса</b> витрины лицом (front-facing) &mdash; доминирующее тело, глубокие карманы, честно заявленная ёмкость</li>
+          <li><b>Нижние холщовые ящики</b> с деревянными бирками (книги + игрушки, две задачи)</li>
+          <li><b>Скошенные боковины</b> (beveled), широкое устойчивое основание</li>
+          <li><b>Сменный боковой активити-модуль</b> под возраст (см. SKU ниже)</li>
+          <li>Анти-тип анкер, соответствие <b>ASTM F963</b></li>
         </ul>
       </div>
       <div class="block">
         <h4>Позиционирование и экономика</h4>
         <ul>
-          <li>Розница: <span class="big">$89&ndash;99</span></li>
-          <li>Коридор: верх среднего сегмента (выше generic-комбо $60&ndash;90, ниже воздуха $100+)</li>
-          <li>COGS массив: <b>$30&ndash;35</b> · referral 15% + FBA</li>
-          <li>Вклад на юнит: <b>~$25&ndash;28</b>, маржа до рекламы <b>~30%</b></li>
-          <li>3 расцветки: береза · sage+дерево · белый+дерево</li>
+          <li>Коридор: верх среднего сегмента <span class="big">$79&ndash;99</span></li>
+          <li>Выше generic-комбо $60&ndash;90, ниже воздуха $100+</li>
+          <li>COGS массив: <b>$28&ndash;34</b> · referral 15% + FBA</li>
+          <li>Вклад на юнит: <b>~$24&ndash;28</b>, маржа до рекламы <b>~30%</b></li>
+          <li>3 расцветки: берёза · sage+дерево · белый+дерево</li>
           <li>Ключевые слова: montessori bookshelf, kids bookshelf and toy storage, kids activity station</li>
         </ul>
       </div>
     </div>
   </div>
+
+  <h3 style="margin-top:34px">Два SKU на одной конструкции</h3>
+  <p style="color:var(--muted); font-size:15.5px; max-width:74ch; margin-bottom:18px">Ядро-аватар покупателя по отзывам: дети <b>1&ndash;4 года</b> (масса в 1&ndash;3). Модуль подбираем под фактический возраст, а не «на вырост наугад». Одна конструкция, разный боковой модуль и разный маркетинг = простое производство и апселл.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>SKU</th><th class="mono">Аватар</th><th>Боковой модуль</th><th>Навык</th><th class="mono">Розница</th></tr></thead>
+      <tbody>
+        <tr><td><b>Story Nook · Toddler</b></td><td class="num">1&ndash;3</td><td>Busy-board (защёлки, скользящий паз, шестерня)</td><td>моторика, причина-следствие</td><td class="num" style="color:var(--green)">$79&ndash;89</td></tr>
+        <tr><td><b>Story Nook · Preschool</b></td><td class="num">3&ndash;5</td><td>Магнит-доска + слова (магнит, рисовать, сборка слов)</td><td>раннее чтение, письмо</td><td class="num" style="color:var(--green)">$89&ndash;99</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--faint); font-size:13.5px; margin-top:12px; font-family:var(--mono)">Опции модуля под расширение линейки: шестерни (2&ndash;5) · марбл-ран (3&ndash;6) · магнитики-буквы (3&ndash;5).</p>
 </div></section>
 
 <!-- PRODUCT -->
 <section id="product"><div class="wrap">
   <p class="eyebrow">Наш продукт · концепт-визуализация</p>
   <h2>Как это выглядит</h2>
-  <p class="sub">Изображения это концепт-визуализация для проработки внешнего вида, не финальный рендер. Показывают компоновку: витрина книг, меловая доска, ящики для игрушек, карман для мелков, откидной столик.</p>
+  <p class="sub">Отобранные концепты сменных активити-модулей на общей платформе. Концепт-визуализация внешнего вида, не финальный рендер.</p>
 
-  <figure class="bigshot">
-    <img src="our-product/gen/hero-honey-01.png" alt="STEADYNEST Story Studio, натуральная береза">
-    <figcaption>Базовая модель, натуральная береза. Слева 3 яруса книжной витрины, справа большая меловая доска, снизу два холщовых ящика для игрушек, на борту карман с мелками и губкой.</figcaption>
-  </figure>
-
-  <div class="duo">
-    <figure>
-      <img src="our-product/gen/angle-tray-01.png" alt="Откидной столик">
-      <figcaption>V2: откидной столик-трансформер выдвинут, полка становится рабочей поверхностью для рисования.</figcaption>
-    </figure>
-    <figure>
-      <img src="our-product/gen/scene-chalk-01.png" alt="Ребенок рисует на доске">
-      <figcaption>Ежедневное использование: доска превращает полку в творческую станцию, а не пассивное хранилище.</figcaption>
-    </figure>
-  </div>
-
-  <figure class="bigshot" style="margin-top:16px">
-    <img src="our-product/gen/trio-colors-01.png" alt="Три расцветки">
-    <figcaption>Три расцветки под тренды детских: натуральная береза, sage-зеленый с деревом, теплый белый с деревом. Вертикальная компоновка с меловыми ярусами между полками.</figcaption>
-  </figure>
-
-  <div class="shots">
-    <figure>
-      <img src="our-product/gen/main-white-01.png" alt="Главное фото листинга">
-      <figcaption>Вариант главного фото листинга на белом фоне</figcaption>
-    </figure>
-    <figure>
-      <img src="our-product/gen/hero-sage-01.png" alt="Sage расцветка">
-      <figcaption>Расцветка sage + дерево, компоновка «доска сверху»</figcaption>
-    </figure>
-    <figure>
-      <img src="our-product/gen/scene-read-01.png" alt="Ребенок берет книгу">
-      <figcaption>Front-facing доступ: ребенок сам достает книгу</figcaption>
-    </figure>
-    <figure>
-      <img src="our-product/gen/detail-tray-01.png" alt="Карман для мелков">
-      <figcaption>Деталь: карман для цветных мелков и губки</figcaption>
-    </figure>
+  <div class="pgrid">
+    <figure><img src="our-product/gen/v5-magboard-01.png" alt=""></figure>
+    <figure><img src="our-product/gen/v5-gearmaze-01.png" alt=""></figure>
+    <figure><img src="our-product/gen/v5-marblerun-01.png" alt=""></figure>
+    <figure><img src="our-product/gen/v4-busyboard-01.png" alt=""></figure>
+    <figure><img src="our-product/gen/v4-magnet-letters-01.png" alt=""></figure>
   </div>
 </div></section>
 
