@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookshelf for Kids — разбор ниши и ТЗ на продукт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: oklch(0.16 0.012 265);
+    --bg-2: oklch(0.19 0.014 265);
+    --surface: oklch(0.99 0 0 / 0.035);
+    --surface-2: oklch(0.99 0 0 / 0.06);
+    --line: oklch(0.99 0 0 / 0.09);
+    --line-strong: oklch(0.99 0 0 / 0.16);
+    --ink: oklch(0.97 0.004 265);
+    --muted: oklch(0.72 0.018 265);
+    --faint: oklch(0.55 0.02 265);
+    --green: oklch(0.74 0.17 155);
+    --green-dim: oklch(0.74 0.17 155 / 0.14);
+    --red: oklch(0.66 0.2 22);
+    --red-dim: oklch(0.66 0.2 22 / 0.13);
+    --orange: oklch(0.77 0.15 66);
+    --orange-dim: oklch(0.77 0.15 66 / 0.13);
+    --blue: oklch(0.7 0.13 245);
+    --blue-dim: oklch(0.7 0.13 245 / 0.14);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(60rem 60rem at 82% -12%, oklch(0.74 0.17 155 / 0.05), transparent 60%),
+      radial-gradient(50rem 50rem at -8% 6%, oklch(0.77 0.15 66 / 0.045), transparent 55%);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:oklch(0.16 0.012 265 / 0.82); border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex; gap:6px; align-items:center; height:52px; overflow-x:auto; scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav .brand{font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.06em; color:var(--green); white-space:nowrap; padding-right:14px}
+  nav a{font-family:var(--mono); font-size:12px; color:var(--muted); text-decoration:none; padding:6px 10px; border-radius:7px; white-space:nowrap; transition:color .18s, background .18s}
+  nav a:hover{color:var(--ink); background:var(--surface-2)}
+
+  header.hero{padding:76px 0 40px; border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin-bottom:20px}
+  h1{font-size:clamp(38px,6vw,68px); line-height:1.02; font-weight:900; letter-spacing:-0.025em; margin:0 0 22px; max-width:17ch}
+  h1 .go{color:var(--green)}
+  .lede{font-size:clamp(18px,2.4vw,22px); color:var(--muted); max-width:64ch; margin:0}
+  .metarow{display:flex; flex-wrap:wrap; gap:28px; margin-top:38px; padding-top:26px; border-top:1px solid var(--line)}
+  .metarow div{display:flex; flex-direction:column; gap:3px}
+  .metarow .n{font-family:var(--mono); font-size:26px; font-weight:700; color:var(--ink)}
+  .metarow .n.g{color:var(--green)} .metarow .n.r{color:var(--red)} .metarow .n.o{color:var(--orange)}
+  .metarow .l{font-size:12.5px; color:var(--faint); font-family:var(--mono); letter-spacing:.04em}
+
+  section{padding:64px 0; border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin:0 0 12px}
+  h2{font-size:clamp(28px,4vw,40px); font-weight:900; letter-spacing:-0.02em; margin:0 0 10px; line-height:1.08}
+  h2 + .sub{font-size:18px; color:var(--muted); margin:0 0 34px; max-width:66ch}
+  h3{font-size:21px; font-weight:700; letter-spacing:-0.01em; margin:0 0 12px}
+  p{max-width:72ch}
+
+  .tag{display:inline-block; font-family:var(--mono); font-size:11.5px; padding:3px 9px; border-radius:999px; border:1px solid var(--line-strong); color:var(--muted); letter-spacing:.03em}
+  .tag.g{color:var(--green); border-color:oklch(0.74 0.17 155 / 0.4); background:var(--green-dim)}
+  .tag.r{color:var(--red); border-color:oklch(0.66 0.2 22 / 0.4); background:var(--red-dim)}
+  .tag.o{color:var(--orange); border-color:oklch(0.77 0.15 66 / 0.4); background:var(--orange-dim)}
+  .tag.b{color:var(--blue); border-color:oklch(0.7 0.13 245 / 0.4); background:var(--blue-dim)}
+
+  .exec{display:grid; gap:2px}
+  .exec .row{display:grid; grid-template-columns:56px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--line); align-items:start}
+  .exec .row:last-child{border-bottom:1px solid var(--line)}
+  .exec .num{font-family:var(--mono); font-size:15px; color:var(--green); font-weight:700; padding-top:2px}
+  .exec .row h3{margin-bottom:6px; font-size:19px}
+  .exec .row p{margin:0; color:var(--muted); font-size:15.5px}
+  .exec b{color:var(--ink); font-weight:700}
+
+  .stat4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:34px}
+  .statcard{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px}
+  .statcard .n{font-family:var(--mono); font-size:27px; font-weight:700; color:var(--ink)}
+  .statcard .n.g{color:var(--green)} .statcard .n.o{color:var(--orange)} .statcard .n.b{color:var(--blue)}
+  .statcard .l{font-size:13px; color:var(--faint); margin-top:4px}
+  .statcard .sub2{font-size:12.5px; color:var(--muted); margin-top:8px; font-family:var(--mono)}
+
+  .avatars{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  .avatar{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px}
+  .avatar .head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:6px}
+  .avatar .name{font-size:22px; font-weight:900; letter-spacing:-0.01em}
+  .avatar .who{font-family:var(--mono); font-size:12px; color:var(--faint)}
+  .avatar dl{display:grid; grid-template-columns:auto 1fr; gap:8px 16px; margin:16px 0 0; font-size:14.5px}
+  .avatar dt{font-family:var(--mono); font-size:11.5px; color:var(--faint); text-transform:uppercase; letter-spacing:.05em; padding-top:3px}
+  .avatar dd{margin:0; color:var(--muted)}
+  .avatar dd b{color:var(--ink)}
+  .quoteline{margin-top:16px; padding:12px 14px; border-radius:10px; background:var(--red-dim); font-size:14px; color:oklch(0.86 0.06 22); font-style:italic}
+
+  .pains{display:grid; gap:14px}
+  .pain{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .pain .top{display:flex; align-items:center; gap:16px; padding:18px 22px}
+  .pain .rank{font-family:var(--mono); font-size:13px; color:var(--red); font-weight:700; width:28px; flex:none}
+  .pain .ttl{font-size:18px; font-weight:700; flex:1}
+  .pain .freq{font-family:var(--mono); font-size:12.5px; color:var(--muted); text-align:right; flex:none}
+  .pain .freq b{color:var(--red); font-size:15px}
+  .pain .body{padding:0 22px 20px 66px; display:grid; gap:14px}
+  .pain .quotes{display:grid; gap:7px}
+  .pain .q{font-size:14px; color:var(--muted); font-style:italic; padding-left:14px; border-left:2px solid oklch(0.66 0.2 22 / 0.4)}
+  .pain .meta{display:flex; flex-wrap:wrap; gap:18px; font-size:13.5px}
+  .pain .meta span{color:var(--faint)} .pain .meta b{color:var(--ink)}
+  .pain .opp{font-size:14.5px; color:oklch(0.86 0.1 155); background:var(--green-dim); padding:10px 14px; border-radius:9px}
+  .pain .opp b{color:var(--green)}
+
+  .comp{display:grid; grid-template-columns:200px 1fr; gap:26px; padding:26px 0; border-top:1px solid var(--line); align-items:start}
+  .comp:last-child{border-bottom:1px solid var(--line)}
+  .comp .shot{background:oklch(1 0 0 / 0.96); border-radius:12px; padding:10px; border:1px solid var(--line)}
+  .comp .shot img{width:100%; aspect-ratio:1; object-fit:contain; display:block; border-radius:6px}
+  .comp .info h3{margin-bottom:4px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .comp .asin{font-family:var(--mono); font-size:11px; color:var(--faint)}
+  .comp .stats{display:flex; flex-wrap:wrap; gap:8px 20px; margin:12px 0 14px; font-family:var(--mono); font-size:13px}
+  .comp .stats .s b{color:var(--ink); font-weight:700} .comp .stats .s span{color:var(--faint)}
+  .comp .price{color:var(--green); font-size:16px; font-weight:700}
+  .comp .verdict{font-size:15px; color:var(--muted); margin:0 0 12px}
+  .comp .verdict b{color:var(--ink)}
+  .comp .aspects{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid var(--line); color:var(--muted)}
+  .chip.pos{color:var(--green); background:var(--green-dim); border-color:transparent}
+  .chip.mix{color:var(--orange); background:var(--orange-dim); border-color:transparent}
+  .chip.neg{color:var(--red); background:var(--red-dim); border-color:transparent}
+
+  .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:760px}
+  th,td{padding:12px 14px; text-align:left; border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:500; position:sticky; top:52px; background:var(--bg-2)}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:var(--surface)}
+  td.mono,th.mono{font-family:var(--mono)}
+  .num{font-family:var(--mono)}
+
+  .errc{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .q4{border-radius:16px; padding:24px; border:1px solid var(--line)}
+  .q4 h3{display:flex; align-items:center; gap:10px; margin-bottom:16px; font-size:17px}
+  .q4 .badge{font-family:var(--mono); font-size:11px; padding:4px 10px; border-radius:7px; letter-spacing:.05em}
+  .q4.elim{background:oklch(0.66 0.2 22 / 0.07); border-color:oklch(0.66 0.2 22 / 0.25)} .q4.elim .badge{background:var(--red-dim); color:var(--red)}
+  .q4.reduce{background:oklch(0.77 0.15 66 / 0.07); border-color:oklch(0.77 0.15 66 / 0.25)} .q4.reduce .badge{background:var(--orange-dim); color:var(--orange)}
+  .q4.raise{background:oklch(0.7 0.13 245 / 0.07); border-color:oklch(0.7 0.13 245 / 0.25)} .q4.raise .badge{background:var(--blue-dim); color:var(--blue)}
+  .q4.create{background:oklch(0.74 0.17 155 / 0.07); border-color:oklch(0.74 0.17 155 / 0.25)} .q4.create .badge{background:var(--green-dim); color:var(--green)}
+  .q4 ul{list-style:none; padding:0; margin:0; display:grid; gap:13px}
+  .q4 li{font-size:14.5px; color:var(--muted); padding-left:18px; position:relative}
+  .q4 li::before{content:''; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:2px; background:currentColor; opacity:.5}
+  .q4.elim li{color:oklch(0.82 0.07 22)} .q4.reduce li{color:oklch(0.85 0.07 66)} .q4.raise li{color:oklch(0.83 0.06 245)} .q4.create li{color:oklch(0.84 0.08 155)}
+  .q4 li b{color:var(--ink); font-weight:700}
+
+  .ideas{display:grid; gap:18px}
+  .ideacat h3{font-size:16px; font-family:var(--mono); color:var(--orange); letter-spacing:.04em; margin-bottom:12px; text-transform:uppercase}
+  .ideacat.dig h3{color:var(--green)}
+  .idea{display:grid; grid-template-columns:1fr auto; gap:16px; padding:15px 0; border-top:1px solid var(--line); align-items:center}
+  .idea:last-child{border-bottom:1px solid var(--line)}
+  .idea .txt{font-size:15px; color:var(--muted)} .idea .txt b{color:var(--ink)}
+  .idea .sc{display:flex; gap:6px; flex:none}
+
+  .pri td .scorebar{display:flex; align-items:center; gap:10px}
+  .pri td .scorebar .track{width:90px; height:8px; border-radius:4px; background:var(--surface-2); overflow:hidden}
+  .pri td .scorebar .track i{display:block; height:100%; background:linear-gradient(90deg, var(--orange), var(--green))}
+  .pri td .scorebar .v{font-family:var(--mono); font-size:13px; color:var(--ink); font-weight:700}
+
+  .concept{background:linear-gradient(180deg, oklch(0.74 0.17 155 / 0.08), transparent); border:1px solid oklch(0.74 0.17 155 / 0.3); border-radius:20px; padding:38px}
+  .concept .cname{font-size:13px; font-family:var(--mono); color:var(--green); letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px}
+  .concept .uvp{font-size:clamp(22px,3vw,30px); font-weight:900; letter-spacing:-0.02em; line-height:1.18; margin:0 0 26px; max-width:26ch}
+  .spec{display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; margin-top:8px}
+  .spec .block h4{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); margin:0 0 10px}
+  .spec ul{margin:0; padding-left:18px; display:grid; gap:7px; font-size:15px; color:var(--muted)}
+  .spec ul b{color:var(--ink)}
+  .spec .big{font-family:var(--mono); font-size:22px; color:var(--green); font-weight:700}
+
+  .callout{background:var(--bg-2); border:1px solid var(--line-strong); border-radius:18px; padding:34px; display:flex; gap:26px; align-items:flex-start; flex-wrap:wrap; margin-top:26px}
+  .callout .icon{font-family:var(--mono); font-size:13px; color:var(--orange); border:1px solid var(--orange); border-radius:8px; padding:6px 12px; letter-spacing:.05em; flex:none}
+  .callout .c{flex:1; min-width:280px}
+  .callout h3{margin-bottom:8px}
+  .callout p{color:var(--muted); margin:0}
+
+  .bigshot{background:oklch(1 0 0 / 0.97); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-top:10px}
+  .bigshot img{width:100%; display:block; object-fit:contain}
+  .bigshot figcaption{font-family:var(--sans); font-size:14px; color:var(--muted); padding:14px 18px; border-top:1px solid var(--line); background:var(--bg-2)}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px}
+  .shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; margin-top:16px}
+  .shots figure,.duo figure{margin:0; background:oklch(1 0 0 / 0.97); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .shots img{width:100%; display:block; aspect-ratio:1; object-fit:cover}
+  .duo img{width:100%; display:block; aspect-ratio:4/3; object-fit:cover}
+  .shots figcaption,.duo figcaption{font-family:var(--mono); font-size:11.5px; color:var(--muted); padding:10px 13px; border-top:1px solid var(--line); background:var(--bg-2)}
+
+  .verdictbox{background:var(--bg-2); border:1px solid var(--line-strong); border-radius:20px; padding:38px}
+  .verdictbox .big{font-size:clamp(24px,3.4vw,34px); font-weight:900; letter-spacing:-0.02em; margin:0 0 18px}
+  .verdictbox .big .g{color:var(--green)}
+  .verdictbox ul{margin:18px 0 0; padding-left:20px; color:var(--muted); display:grid; gap:9px; font-size:15.5px}
+  .verdictbox ul b{color:var(--ink)}
+
+  @media(max-width:820px){
+    .avatars,.errc,.spec,.duo,.stat4{grid-template-columns:1fr}
+    .stat4{grid-template-columns:1fr 1fr}
+    .comp{grid-template-columns:120px 1fr; gap:16px}
+    .pain .body{padding-left:22px}
+    .exec .row{grid-template-columns:40px 1fr; gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">BOOKSHELF FOR KIDS</span>
+  <a href="#summary">Резюме</a>
+  <a href="#market">Рынок</a>
+  <a href="#avatars">Аватары</a>
+  <a href="#pains">Боли</a>
+  <a href="#comp">Конкуренты</a>
+  <a href="#errc">ERRC</a>
+  <a href="#ideas">Идеи</a>
+  <a href="#priority">Приоритеты</a>
+  <a href="#concept">Концепция</a>
+  <a href="#product">Продукт</a>
+  <a href="#verdict">Вердикт</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Разбор ниши Amazon US · Private Label · ТЗ на продукт</div>
+  <h1>Bookshelf for Kids: не полка, <span class="go">а станция чтения и творчества.</span></h1>
+  <p class="lede">Спрос в нише вырос на 214% за год, при этом главная претензия покупателя одна и та же на всех ценах: «мал, книг влезает мало». Мы решаем ёмкость честной крупной геометрией и добавляем то, чего почти ни у кого нет: интегрированную меловую доску, которая превращает пассивную полку в предмет ежедневного использования. Один предмет закрывает три задачи родителя: витрина книг, уборка игрушек, творчество.</p>
+  <div class="metarow">
+    <div><span class="n o">MAYBE&rarr;<span class="g">GO</span></span><span class="l">вердикт: только премиум-коридор</span></div>
+    <div><span class="n">45</span><span class="l">ASIN в нише</span></div>
+    <div><span class="n r">62.8%</span><span class="l">негатива: «мал»</span></div>
+    <div><span class="n o">$2.4&ndash;3.0M</span><span class="l">рынок / год</span></div>
+    <div><span class="n g">+214%</span><span class="l">рост спроса YoY</span></div>
+    <div><span class="n">$89&ndash;99</span><span class="l">наша розница</span></div>
+  </div>
+</div></header>
+
+<!-- EXEC SUMMARY -->
+<section id="summary"><div class="wrap">
+  <p class="eyebrow">Executive Summary</p>
+  <h2>Шесть выводов для принятия решения</h2>
+  <p class="sub">Краткая сводка. Ниша растет, но бюджетный сегмент заперт. Точка входа одна и она узкая: дифференцированный премиум, который решает боль ёмкости и добавляет функцию, которой у конкурентов нет.</p>
+  <div class="exec">
+    <div class="row"><div class="num">01</div><div>
+      <h3>Спрос растет быстро, но бюджетный сегмент закрыт review-барьером</h3>
+      <p>Поисковый спрос вырос на <b>214% за год</b> (5.6M запросов за 360 дней), рынок делает <b>$2.4&ndash;3.0M в год</b>. Но нижний сегмент $22&ndash;40 намертво держит Humble Crew с <b>37 857 отзывами</b> при 4.6 звезды. Перебить его отзывами на старте невозможно. Заходить в бюджет = проиграть заранее.</p>
+    </div></div>
+    <div class="row"><div class="num">02</div><div>
+      <h3>Боль №1 одинакова на всех ценах: «мал, книг влезает мало»</h3>
+      <p><b>62.8% всех негативных отзывов</b> это «smaller than expected», еще <b>37.5%</b> «holds only few books». Даже бестселлер Humble Crew собирает отзыв <b>«smaller than I expected and doesnt hold as many books as I had hoped»</b>. Премиум SpaceAid за $85: <b>«I wish it had a little more storage»</b>. Возврат по размеру доходит до 38&ndash;42%. Это не мелочь, это главный рычаг ниши.</p>
+    </div></div>
+    <div class="row"><div class="num">03</div><div>
+      <h3>Деньги смещаются в премиум, но он пока пустой по функции</h3>
+      <p>Средняя цена $52.84, потолок $133. Премиум $60&ndash;97 держит <b>24% товаров и 21% кликов</b>, и это в основном простые комбо «книги плюс ящик для игрушек» (SpaceAid, CYXPHION, HAVLOTII, Twinkoo) с малым числом отзывов. Ни у кого в этом коридоре нет ежедневной вовлекающей функции. Место для дифференциации открыто.</p>
+    </div></div>
+    <div class="row"><div class="num">04</div><div>
+      <h3>Меловая доска как функция уже зарождается, но никем не занята</h3>
+      <p>Единственный игрок с доской, GITAWUSA (<b>«4-in-1 с двусторонней доской для рисования»</b>, $59.99), запущен недавно и имеет <b>всего 3 отзыва</b>. Это подтверждает спрос на функцию и одновременно показывает: моста нет, лидера нет, поляна свободна. Мы заходим туда с исполнением премиум-уровня.</p>
+    </div></div>
+    <div class="row"><div class="num">05</div><div>
+      <h3>Качество и «montessori» проходят через отзывы, а не только через маркетинг</h3>
+      <p>Качество фигурирует в <b>51.5% негатива</b> («bad quality», «screws show on the sides»). При этом почти все продавцы это generic-бренды из Китая с рейтингом 4.1&ndash;4.4 в премиуме (Tohiasen $79 = 4.1, Comfy Cubs $134 = 4.1). Solid wood и честная сборка это буллит листинга, а не косметика.</p>
+    </div></div>
+    <div class="row"><div class="num">06</div><div>
+      <h3>Рынок консолидируется и вознаграждает отличие, а не цену</h3>
+      <p>Брендов стало <b>32 вместо 42</b> за год (&minus;24%), но спрос при этом растет. Новые бренды берут долю не ценой, а отличием: scalloped-края, ротация, темы (кактус, дерево). Concentration низкая (HHI 0.06), топ-5 товаров держат 37% кликов. Для правильно сделанного отличающегося продукта окно открыто.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- MARKET -->
+<section id="market"><div class="wrap">
+  <p class="eyebrow">Рынок · Amazon Opportunity Explorer</p>
+  <h2>Размер, рост, где деньги</h2>
+  <p class="sub">Данные Amazon Opportunity Explorer и Helium 10 по нише kids bookshelf за последние 360 дней.</p>
+
+  <div class="stat4">
+    <div class="statcard"><div class="n g">+214%</div><div class="l">рост поиска YoY</div><div class="sub2">5.6M запросов / 360д</div></div>
+    <div class="statcard"><div class="n o">$2.4&ndash;3.0M</div><div class="l">выручка ниши / год</div><div class="sub2">45 активных ASIN</div></div>
+    <div class="statcard"><div class="n">$52.84</div><div class="l">средняя цена</div><div class="sub2">была $59.38 годом ранее</div></div>
+    <div class="statcard"><div class="n b">2.45%</div><div class="l">возвраты</div><div class="sub2">низкие для мебели</div></div>
+  </div>
+
+  <h3>Ценовые сегменты и где сидит спрос</h3>
+  <div class="tablewrap" style="margin-bottom:26px">
+    <table>
+      <thead><tr><th>Сегмент</th><th class="mono">Цена</th><th class="mono">Доля товаров</th><th class="mono">Доля кликов</th><th class="mono">Отзывы (сред.)</th><th>Что это</th></tr></thead>
+      <tbody>
+        <tr><td><b>Бюджет</b></td><td class="num">$22&ndash;60</td><td class="num">64%</td><td class="num" style="color:var(--red)">74%</td><td class="num">5 800</td><td>Humble Crew, Furinno. Review-moat, вход закрыт.</td></tr>
+        <tr><td><b>Средний</b></td><td class="num">$60&ndash;97</td><td class="num">24%</td><td class="num" style="color:var(--orange)">21%</td><td class="num">300</td><td>SpaceAid, CYXPHION, Twinkoo. Низкий барьер отзывов.</td></tr>
+        <tr><td><b>Премиум</b></td><td class="num">$97&ndash;134</td><td class="num">11%</td><td class="num">4%</td><td class="num">400</td><td>Ротация, OOOK, Comfy Cubs. Тонкий спрос, воздух.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted); font-size:15.5px; max-width:70ch">Вывод по цене: бюджет держит объем, но недоступен новичку. Выше $100 воздух (4% кликов). Рабочий коридор для дифференцированного входа это <b>верх среднего сегмента, $79&ndash;99</b>: там есть платежеспособный спрос, слабые по отзывам конкуренты и место для функции, которой ни у кого нет.</p>
+
+  <h3 style="margin-top:34px">Спрос и сезонность</h3>
+  <p style="color:var(--muted); font-size:15.5px; max-width:72ch">Стартовый запрос «kids bookshelf» (1.55M поисков, 27% доли). Быстрее всего растут <b>nursery bookshelf (+403% YoY)</b> и <b>baby bookshelf (+275%)</b>. Отдельный устойчивый сегмент <b>montessori bookshelf (238k поисков)</b>. Лучшая конверсия у «toddler book shelf» (1.0%). Пик спроса <b>июль</b> (подготовка к учебному году), провал май. Складываться под пик стоит поздней весной.</p>
+</div></section>
+
+<!-- AVATARS -->
+<section id="avatars"><div class="wrap">
+  <p class="eyebrow">Customer Avatar</p>
+  <h2>Кто платит</h2>
+  <p class="sub">Два портрета на основе демографии Opportunity Explorer и анализа отзывов. Ядро: миллениал-родители 28&ndash;42 лет, доход домохозяйства $60&ndash;120k, дети 0&ndash;6 лет.</p>
+  <div class="avatars">
+    <div class="avatar">
+      <div class="head"><span class="name">Ashley</span><span class="who">32 · мама · пригород, США</span></div>
+      <p style="color:var(--muted); font-size:14.5px; margin:0">Первый ребенок, 2 года. Montessori-curious, читает про раннюю грамотность, оформляет детскую под Instagram. Доход семьи ~$90k, свой дом.</p>
+      <dl>
+        <dt>Боль</dt><dd>Книги валяются по всему полу, ребенок не убирает. Хочет <b>приучить к самостоятельности</b> и порядку.</dd>
+        <dt>Триггер</dt><dd>Ребенок начал сам выбирать книги, стал интересоваться рисованием.</dd>
+        <dt>Запросы</dt><dd>montessori bookshelf, toddler bookshelf, nursery book shelf, front facing book display</dd>
+        <dt>Выбор</dt><dd>Смотрит на дизайн (впишется ли в детскую), высоту под ребенка, вместимость, отзывы про «мал/мало книг».</dd>
+        <dt>Стоп</dt><dd>Отзывы «smaller than expected», дешевый вид, тонкое дерево, «screws show».</dd>
+        <dt>5 звезд</dt><dd>Ребенок сам достает и ставит книги, реально много влезает, красиво стоит, есть чем занять помимо книг.</dd>
+      </dl>
+      <div class="quoteline">«It only fits a limited number of books comfortably» — реальный отзыв на премиум-полку за $85.</div>
+    </div>
+    <div class="avatar">
+      <div class="head"><span class="name">Megan</span><span class="who">37 · двое, 3 и 5 · США</span></div>
+      <p style="color:var(--muted); font-size:14.5px; margin:0">Design-forward премиум-покупатель. Готова доплатить за solid wood и предмет, который <b>служит долго и растет с ребенком</b>. Ценит мультифункцию: меньше вещей в комнате.</p>
+      <dl>
+        <dt>Боль</dt><dd>Не хочет зоопарк из пластиковых органайзеров. Ищет <b>один красивый предмет</b> вместо трех.</dd>
+        <dt>Триггер</dt><dd>Первая дешевая полка развалилась или оказалась крошечной, покупает второй раз осознанно.</dd>
+        <dt>Запросы</dt><dd>solid wood kids bookshelf, kids bookshelf and toy storage, montessori bookshelf with storage, kids activity station</dd>
+        <dt>Выбор</dt><dd>Материал (массив, не MDF), вместимость, сочетание функций, устойчивость, качество сборки.</dd>
+        <dt>Стоп</dt><dd>«Bad quality», рейтинг ниже 4.5, generic-бренд без лица, «particle board».</dd>
+        <dt>5 звезд</dt><dd>Массив дерева, много книг, доска для рисования, ящики для игрушек, служит обоим детям.</dd>
+      </dl>
+      <div class="quoteline">«I don't like how the screws show on the sides» — претензия к исполнению у лидера премиум-сегмента.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PAINS -->
+<section id="pains"><div class="wrap">
+  <p class="eyebrow">Карта болей · анализ отзывов Opportunity Explorer</p>
+  <h2>Что бесит покупателя</h2>
+  <p class="sub">Проценты это доля соответствующей темы среди негативных отзывов ниши (Amazon Review Analysis). Претензии устойчиво повторяются и решаются на уровне конструкции.</p>
+  <div class="pains">
+
+    <div class="pain">
+      <div class="top"><span class="rank">01</span><span class="ttl">Меньше, чем ожидал</span><span class="freq"><b>62.8%</b> негатива</span></div>
+      <div class="body">
+        <div class="quotes">
+          <div class="q">«Very small» / «Smaller than expected»</div>
+          <div class="q">«smaller than I expected and doesnt hold as many books as I had hoped» (Humble Crew, бестселлер)</div>
+        </div>
+        <div class="meta"><span>Тренд: доля растет <b>12.8% &rarr; 18.5%</b> (дек&ndash;май)</span><span>Возвраты по размеру: <b>38&ndash;42%</b></span><span>Влияние: <b>Критическое</b></span></div>
+        <div class="opp"><b>Наша возможность:</b> сознательно крупная модель с честными габаритами. На фото линейка и референс-объект (книги в натуральном масштабе). В буллите точное число: «holds 40+ picture books».</div>
+      </div>
+    </div>
+
+    <div class="pain">
+      <div class="top"><span class="rank">02</span><span class="ttl">Качество и брак</span><span class="freq"><b>51.5%</b> негатива</span></div>
+      <div class="body">
+        <div class="quotes">
+          <div class="q">«Bad quality» / «Horrible product»</div>
+          <div class="q">«I dont like how the screws show on the sides» (SpaceAid, $85)</div>
+        </div>
+        <div class="meta"><span>Премиум-лидеры с рейтингом <b>4.1</b> (Tohiasen $79, Comfy Cubs $134)</span><span>Влияние: <b>Высокое</b></span></div>
+        <div class="opp"><b>Наша возможность:</b> массив березы вместо MDF/сосны, скрытый крепеж, предсверление без раскола, входной контроль партии. Качество выносим в главные буллиты и на фото макро.</div>
+      </div>
+    </div>
+
+    <div class="pain">
+      <div class="top"><span class="rank">03</span><span class="ttl">Мало книг влезает (ёмкость)</span><span class="freq"><b>37.5%</b> негатива</span></div>
+      <div class="body">
+        <div class="quotes">
+          <div class="q">«doesnt hold a lot of books» / «Doesnt hold many books»</div>
+          <div class="q">«I wish it had a little more storage. It only fits a limited number of books comfortably»</div>
+        </div>
+        <div class="meta"><span>Позитив «holds a lot»: только <b>10.4%</b></span><span>Сложность: <b>Легко</b></span><span>Влияние: <b>Высокое</b></span></div>
+        <div class="opp"><b>Наша возможность:</b> глубокие карманы, 3 полноразмерных яруса плюс нижние ящики. Ёмкость по категориям (board / picture / chapter) прямо в описании.</div>
+      </div>
+    </div>
+
+    <div class="pain">
+      <div class="top"><span class="rank">04</span><span class="ttl">Непонятная сборка</span><span class="freq"><b>микс</b> негатива</span></div>
+      <div class="body">
+        <div class="quotes">
+          <div class="q">«The assembly instructions were a bit unclear»</div>
+          <div class="q">«I had to kind of guess where the screw holes were»</div>
+        </div>
+        <div class="meta"><span>Позитив «easy to assemble»: <b>37.4%</b> (когда сделано хорошо)</span><span>Влияние: <b>Среднее</b></span></div>
+        <div class="opp"><b>Наша возможность:</b> пронумерованные детали, предустановленная фурнитура, иллюстрированная инструкция, сборка за 15 минут. Простая сборка это готовый буллит и драйвер 5 звезд.</div>
+      </div>
+    </div>
+
+    <div class="pain">
+      <div class="top"><span class="rank">05</span><span class="ttl">Устойчивость / анти-опрокидывание</span><span class="freq"><b>базовое</b> ожидание</span></div>
+      <div class="body">
+        <div class="quotes">
+          <div class="q">Детская мебель: родитель ждет анти-тип крепление по умолчанию.</div>
+          <div class="q">Большинство листингов уже добавляют anti-tip kit как обязательный пункт.</div>
+        </div>
+        <div class="meta"><span>Это гигиенический фактор, а не отличие</span><span>Влияние: <b>Высокое, если нет</b></span></div>
+        <div class="opp"><b>Наша возможность:</b> широкое устойчивое основание, низкий центр тяжести, комплектный настенный анкер, скругленные края, соответствие ASTM F963. Безопасность как база, а не как фича.</div>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<!-- COMPETITORS -->
+<section id="comp"><div class="wrap">
+  <p class="eyebrow">Разбор конкурентов · топ по объему и цене</p>
+  <h2>На кого идем</h2>
+  <p class="sub">Изображения взяты с листингов конкурентов. Существенна не подача, а повторяющаяся зона уязвимости: ёмкость, качество исполнения и отсутствие ежедневной функции сверх хранения.</p>
+
+  <div class="comp">
+    <div class="shot"><img src="products/humblecrew-B07Q55HRS1.jpg" alt="Humble Crew" loading="lazy"></div>
+    <div class="info">
+      <h3>Humble Crew 4-Tier <span class="asin">B07Q55HRS1</span></h3>
+      <div class="stats"><span class="s price">$24.99</span><span class="s"><b>4.6</b> <span>рейтинг</span></span><span class="s"><b>37 857</b> <span>отзывов</span></span><span class="s"><b>bestseller</b> <span>бюджет</span></span></div>
+      <p class="verdict">Король бюджета и главный review-moat ниши. Front-facing 4 яруса, engineered wood, 25&times;11&times;24". <b>Перебить отзывами невозможно</b>, но его же собственная боль это наш вход: <b>«smaller than I expected»</b>. Не воюем с ним ценой, обходим по ёмкости и функции в другом сегменте.</p>
+      <div class="aspects"><span class="chip pos">Отзывы 37.8k</span><span class="chip mix">Engineered wood</span><span class="chip neg">«Мал»</span><span class="chip neg">Продажи &minus;10%</span></div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="shot"><img src="products/gitawusa-B0H6QHJS2X.jpg" alt="GITAWUSA" loading="lazy"></div>
+    <div class="info">
+      <h3>GITAWUSA 4-in-1 с доской <span class="asin">B0H6QHJS2X</span></h3>
+      <div class="stats"><span class="s price">$59.99</span><span class="s"><b>5.0</b> <span>рейтинг</span></span><span class="s"><b>3</b> <span>отзыва</span></span><span class="s"><b>новинка</b> <span>chalkboard</span></span></div>
+      <p class="verdict">Единственный прямой предвестник нашей идеи: <b>двусторонняя доска для рисования + 5 слингов + полка для игрушек + 4 крючка</b>, до 50 lb. Подтверждает спрос на функцию. Но продукт <b>только запущен, 3 отзыва, моста нет</b>. Дизайн простой, сборный вид. Мы делаем ту же идею в исполнении solid wood и premium.</p>
+      <div class="aspects"><span class="chip pos">Есть доска</span><span class="chip pos">4-in-1</span><span class="chip neg">3 отзыва</span><span class="chip mix">Бюджетный вид</span></div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="shot"><img src="products/spaceaid-B0F62FD79Y.jpg" alt="SpaceAid" loading="lazy"></div>
+    <div class="info">
+      <h3>SpaceAid 3-Tier Scalloped <span class="asin">B0F62FD79Y</span></h3>
+      <div class="stats"><span class="s price">$76&ndash;85</span><span class="s"><b>4.6</b> <span>рейтинг</span></span><span class="s"><b>312</b> <span>отзывов</span></span><span class="s"><b>растет +32%</b> <span>премиум</span></span></div>
+      <p class="verdict">Лидер верха среднего сегмента: scalloped Montessori, solid wood, держатель для мелков. Прямой ориентир по цене нашего продукта. Уязвимости названы покупателями: <b>«wish it had more storage»</b> и <b>«screws show on the sides»</b>. Обходим по ёмкости, скрытому крепежу и ежедневной функции доски.</p>
+      <div class="aspects"><span class="chip pos">Solid wood</span><span class="chip pos">Scalloped</span><span class="chip neg">Мало места</span><span class="chip neg">Видны винты</span></div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="shot"><img src="products/bpmfdtnl-B0DSJ9GSB1.jpg" alt="BPMFDTNL" loading="lazy"></div>
+    <div class="info">
+      <h3>BPMFDTNL с делителями <span class="asin">B0DSJ9GSB1</span></h3>
+      <div class="stats"><span class="s price">$42&ndash;46</span><span class="s"><b>4.6</b> <span>рейтинг</span></span><span class="s"><b>210</b> <span>отзывов</span></span><span class="s"><b>~440/мес</b> <span>сильный mid</span></span></div>
+      <p class="verdict">Самый эффективный середняк: Montessori с 2 регулируемыми делителями и хранением игрушек, opportunity score 83&ndash;86, много инфлюенсер-видео. Показывает, что <b>гибкая ёмкость и мультифункция продаются</b>. Слабое место: обычный дизайн без ежедневной вовлекающей функции и generic-бренд.</p>
+      <div class="aspects"><span class="chip pos">Регул. делители</span><span class="chip pos">Toy storage</span><span class="chip mix">Generic-бренд</span><span class="chip mix">Нет «фишки»</span></div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="shot"><img src="products/tohiasen-B0DDPQBD1H.jpg" alt="Tohiasen" loading="lazy"></div>
+    <div class="info">
+      <h3>Tohiasen 3-Tier Scalloped <span class="asin">B0DDPQBD1H</span></h3>
+      <div class="stats"><span class="s price">$78.98</span><span class="s"><b>4.1</b> <span>рейтинг</span></span><span class="s"><b>259</b> <span>отзывов</span></span><span class="s"><b>259/мес</b> <span>премиум</span></span></div>
+      <p class="verdict">Объемный премиум-игрок, но <b>рейтинг всего 4.1</b> при цене $79. Это прямая иллюстрация болей качества в верхнем сегменте: спрос есть, но исполнение проседает. Пространство для того, кто сделает премиум с рейтингом 4.6+.</p>
+      <div class="aspects"><span class="chip pos">Объем продаж</span><span class="chip neg">Рейтинг 4.1</span><span class="chip neg">Качество</span></div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="shot"><img src="products/curipeer-B0D8QNJ63V.jpg" alt="Curipeer" loading="lazy"></div>
+    <div class="info">
+      <h3>Curipeer Tree угловая <span class="asin">B0D8QNJ63V</span></h3>
+      <div class="stats"><span class="s price">$89.99</span><span class="s"><b>4.8</b> <span>рейтинг</span></span><span class="s"><b>90</b> <span>отзывов</span></span><span class="s"><b>тема «дерево»</b> <span>премиум</span></span></div>
+      <p class="verdict">Пример успешной темы в премиуме: угловая полка-дерево с хранением игрушек за $90, рейтинг 4.8. Показывает, что <b>за отличие и вид платят $90+</b>. Тематический дизайн работает, но узкая ниша темы. Наша функция (доска) шире по применимости.</p>
+      <div class="aspects"><span class="chip pos">Рейтинг 4.8</span><span class="chip pos">Тема-дерево</span><span class="chip pos">$90 держит</span><span class="chip mix">Узкая тема</span></div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="shot"><img src="products/bviuntwo-B0GN9G19N4.jpg" alt="BVIUNTWO" loading="lazy"></div>
+    <div class="info">
+      <h3>BVIUNTWO Cactus <span class="asin">B0GN9G19N4</span></h3>
+      <div class="stats"><span class="s price">$69.99</span><span class="s"><b>4.7</b> <span>рейтинг</span></span><span class="s"><b>9</b> <span>отзывов</span></span><span class="s"><b>новинка</b> <span>тема</span></span></div>
+      <p class="verdict">Свежий вход через тематику (кактус) плюс книги и открытые куббисы за $70. Снова подтверждает: <b>новички берут долю отличием</b>, а не ценой, и премиум $70 доступен новому бренду. Тема декоративная, функции сверх хранения нет.</p>
+      <div class="aspects"><span class="chip pos">Тема-дизайн</span><span class="chip pos">$70 новичок</span><span class="chip mix">9 отзывов</span><span class="chip neg">Только хранение</span></div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="shot"><img src="products/vevor-B0FMF2GMT2.jpg" alt="VEVOR" loading="lazy"></div>
+    <div class="info">
+      <h3>VEVOR 5-Tier Scalloped <span class="asin">B0FMF2GMT2</span></h3>
+      <div class="stats"><span class="s price">$50.39</span><span class="s"><b>4.6</b> <span>рейтинг</span></span><span class="s"><b>70</b> <span>отзывов</span></span><span class="s"><b>средний</b> <span>+ крючки</span></span></div>
+      <p class="verdict">5 ярусов scalloped плюс боковые крючки за $50, крупный бренд-зонтик. Аккуратный середняк без слабых мест, но и без отличия. <b>Референс по компоновке и цене нижней границы</b> нашего коридора.</p>
+      <div class="aspects"><span class="chip pos">5 ярусов</span><span class="chip pos">Боковые крючки</span><span class="chip mix">Без «фишки»</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="icon">ВЫВОД</span>
+    <div class="c">
+      <h3>Общая уязвимость всех конкурентов</h3>
+      <p>Почти все продавцы это generic-бренды из Китая. В премиуме ($60&ndash;97) продукты одинаковы по сути: книги плюс ящик, разница только в форме краев и теме. <b>Ёмкость мала на всех ценах, качество проседает в премиуме, ежедневной функции сверх хранения нет ни у кого, кроме одной новинки с 3 отзывами.</b> Три этих разрыва мы закрываем одним продуктом.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ERRC -->
+<section id="errc"><div class="wrap">
+  <p class="eyebrow">Blue Ocean · ERRC-сетка</p>
+  <h2>Что убрать, снизить, поднять и создать</h2>
+  <p class="sub">Стратегическая сетка «Голубой океан». Не соревнуемся по тем же параметрам, а меняем набор ценностей: уходим из ценовой войны и создаем новую функцию.</p>
+  <div class="errc">
+    <div class="q4 elim"><h3><span class="badge">ELIMINATE</span> Убрать</h3>
+      <ul>
+        <li><b>Ценовую войну в бюджете.</b> $22&ndash;40 закрыт review-барьером Humble Crew, туда не идем.</li>
+        <li><b>Тонкий MDF и мягкую сосну</b> на несущих узлах. Источник 51.5% жалоб на качество.</li>
+        <li><b>Видимый крепеж</b> на боковинах. Прямая претензия к лидеру премиума.</li>
+        <li><b>«Montessori» как только слово</b> в заголовке без реальной функции доступности.</li>
+      </ul>
+    </div>
+    <div class="q4 reduce"><h3><span class="badge">REDUCE</span> Снизить</h3>
+      <ul>
+        <li><b>Число ярусов ради цифры в заголовке</b> за счет реальной глубины кармана. Лучше меньше ярусов, но вмещающих больше.</li>
+        <li><b>Декоративную тематику</b> (кактусы, животные) как основу позиционирования. Тема сужает аудиторию, функция расширяет.</li>
+        <li><b>Зависимость от одной функции.</b> Полка, которая только полка, легко заменяема.</li>
+      </ul>
+    </div>
+    <div class="q4 raise"><h3><span class="badge">RAISE</span> Поднять</h3>
+      <ul>
+        <li><b>Реальную ёмкость.</b> 40+ книг, глубокие карманы, нижние ящики. Прямо бьет в боль №1 и №3 (62.8% и 37.5% негатива).</li>
+        <li><b>Честность габаритов.</b> Линейка и книги в натуральном масштабе на фото, точное число книг в буллите. Убирает возвраты по размеру.</li>
+        <li><b>Качество материала.</b> Массив березы, скрытый крепеж, рейтинг-цель 4.6+ против 4.1 у премиум-конкурентов.</li>
+        <li><b>Силу бренда.</b> US-бренд с лицом и Montessori-нарративом против безликих generic из Китая.</li>
+      </ul>
+    </div>
+    <div class="q4 create"><h3><span class="badge">CREATE</span> Создать</h3>
+      <ul>
+        <li><b>Интегрированную меловую доску.</b> Превращает пассивную полку в предмет ежедневного использования. Ежедневное использование = привязанность = отзывы и рекомендации.</li>
+        <li><b>Станцию мелков:</b> деревянный карман с цветными мелками и губкой-стирателем на борту.</li>
+        <li><b>Откидной столик-трансформер:</b> полка становится рабочей поверхностью для рисования и занятий.</li>
+        <li><b>Систему «3 задачи в 1 предмете»:</b> витрина книг, уборка игрушек, творчество. Меньше вещей в детской, выше воспринимаемая ценность.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- IDEAS -->
+<section id="ideas"><div class="wrap">
+  <p class="eyebrow">Банк идей</p>
+  <h2>Идеи по функциям</h2>
+  <p class="sub">Сгруппированы по темам. Оценка (1&ndash;10) это сочетание силы боли, простоты реализации и отличия от конкурентов.</p>
+  <div class="ideas">
+    <div class="ideacat">
+      <h3>Ёмкость и честность размера</h3>
+      <div class="idea"><div class="txt"><b>Крупная геометрия и глубокие карманы.</b> Сознательно больше конкурентов, вмещает 40+ книг. Закрывает боль №1 и №3.</div><div class="sc"><span class="tag g">боль 9</span><span class="tag b">просто</span></div></div>
+      <div class="idea"><div class="txt"><b>Фото с линейкой и референс-объектом.</b> Реальный масштаб, точное число книг в буллите. Прямо снижает возвраты 38&ndash;42%.</div><div class="sc"><span class="tag g">боль 9</span><span class="tag b">просто</span></div></div>
+      <div class="idea"><div class="txt"><b>Нижние съемные ящики для игрушек.</b> Добавляют ёмкость и вторую функцию (уборка). Топ-комбо ниши.</div><div class="sc"><span class="tag g">боль 8</span><span class="tag o">средне</span></div></div>
+    </div>
+    <div class="ideacat dig">
+      <h3>Творчество и ежедневная функция</h3>
+      <div class="idea"><div class="txt"><b>Интегрированная меловая доска.</b> Главное отличие. Ежедневное использование против пассивного хранения. Свободная поляна (у единственного игрока 3 отзыва).</div><div class="sc"><span class="tag g">отличие 10</span><span class="tag o">средне</span></div></div>
+      <div class="idea"><div class="txt"><b>Карман для мелков + губка.</b> Поддерживает доску, аккуратный премиум-штрих, дешево в производстве.</div><div class="sc"><span class="tag g">отличие 8</span><span class="tag b">просто</span></div></div>
+      <div class="idea"><div class="txt"><b>Откидной столик-трансформер.</b> Полка превращается в рабочую поверхность. Усиливает нарратив «растет с ребенком».</div><div class="sc"><span class="tag g">отличие 8</span><span class="tag r">сложно</span></div></div>
+    </div>
+    <div class="ideacat">
+      <h3>Качество, безопасность, бренд</h3>
+      <div class="idea"><div class="txt"><b>Массив березы + скрытый крепеж.</b> Бьет в 51.5% жалоб на качество и в «screws show». Рейтинг-цель 4.6+.</div><div class="sc"><span class="tag g">боль 8</span><span class="tag o">средне</span></div></div>
+      <div class="idea"><div class="txt"><b>Анти-тип анкер + скругленные края + ASTM F963.</b> Гигиенический фактор безопасности, обязателен.</div><div class="sc"><span class="tag g">боль 7</span><span class="tag b">просто</span></div></div>
+      <div class="idea"><div class="txt"><b>Сборка за 15 минут, пронумерованные детали.</b> Позитив «easy assembly» = 37.4%. Готовый буллит и драйвер 5 звезд.</div><div class="sc"><span class="tag g">боль 6</span><span class="tag b">просто</span></div></div>
+      <div class="idea"><div class="txt"><b>3 расцветки:</b> натуральная береза, сине-зеленый (sage) с деревом, теплый белый с деревом. Под тренды детских.</div><div class="sc"><span class="tag o">рост 7</span><span class="tag o">средне</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PRIORITY -->
+<section id="priority"><div class="wrap">
+  <p class="eyebrow">Матрица приоритетов</p>
+  <h2>Что делаем в V1</h2>
+  <p class="sub">Оценка = вес боли или отличия против сложности реализации. В V1 берем все с высоким приоритетом, столик-трансформер в V2.</p>
+  <div class="tablewrap">
+    <table class="pri">
+      <thead><tr><th>Функция</th><th>Закрывает</th><th class="mono">Приоритет</th><th>Версия</th></tr></thead>
+      <tbody>
+        <tr><td><b>Крупная ёмкость (40+ книг)</b></td><td>Боль «мал» + «мало книг» (62.8% + 37.5%)</td><td><div class="scorebar"><div class="track"><i style="width:96%"></i></div><span class="v">9.6</span></div></td><td><span class="tag g">V1</span></td></tr>
+        <tr><td><b>Интегрированная меловая доска</b></td><td>Отличие, ежедневная функция, свободная поляна</td><td><div class="scorebar"><div class="track"><i style="width:94%"></i></div><span class="v">9.4</span></div></td><td><span class="tag g">V1</span></td></tr>
+        <tr><td><b>Массив березы + скрытый крепеж</b></td><td>Качество (51.5%), «screws show»</td><td><div class="scorebar"><div class="track"><i style="width:88%"></i></div><span class="v">8.8</span></div></td><td><span class="tag g">V1</span></td></tr>
+        <tr><td><b>Нижние ящики для игрушек</b></td><td>Вторая функция, топ-комбо ниши</td><td><div class="scorebar"><div class="track"><i style="width:84%"></i></div><span class="v">8.4</span></div></td><td><span class="tag g">V1</span></td></tr>
+        <tr><td><b>Честные фото + точное число книг</b></td><td>Возвраты по размеру (38&ndash;42%)</td><td><div class="scorebar"><div class="track"><i style="width:90%"></i></div><span class="v">9.0</span></div></td><td><span class="tag g">V1</span></td></tr>
+        <tr><td><b>Карман для мелков + губка</b></td><td>Поддержка доски, премиум-штрих</td><td><div class="scorebar"><div class="track"><i style="width:80%"></i></div><span class="v">8.0</span></div></td><td><span class="tag g">V1</span></td></tr>
+        <tr><td><b>Анти-тип + ASTM F963</b></td><td>Безопасность (база)</td><td><div class="scorebar"><div class="track"><i style="width:82%"></i></div><span class="v">8.2</span></div></td><td><span class="tag g">V1</span></td></tr>
+        <tr><td><b>Откидной столик-трансформер</b></td><td>Нарратив «растет с ребенком»</td><td><div class="scorebar"><div class="track"><i style="width:70%"></i></div><span class="v">7.0</span></div></td><td><span class="tag o">V2</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<!-- CONCEPT -->
+<section id="concept"><div class="wrap">
+  <p class="eyebrow">Концепция продукта · ТЗ</p>
+  <h2>STEADYNEST Story Studio</h2>
+  <p class="sub">Книжная витрина Montessori, меловая станция творчества и хранение игрушек в одном предмете из массива дерева. Позиционирование: верх среднего сегмента, $89&ndash;99.</p>
+  <div class="concept">
+    <div class="cname">STEADYNEST · Story Studio</div>
+    <p class="uvp">Полка, которую ребенок открывает каждый день: читает, рисует, убирает игрушки. Три задачи родителя в одном предмете.</p>
+    <div class="spec">
+      <div class="block">
+        <h4>Конструкция</h4>
+        <ul>
+          <li><b>Массив березы</b>, скругленные края, скрытый крепеж</li>
+          <li><b>3 яруса</b> front-facing витрины, глубокие карманы, <b>40+ книг</b></li>
+          <li><b>Интегрированная меловая доска</b> (матовая, безопасная)</li>
+          <li><b>2&ndash;3 нижних ящика</b> из плотного холста для игрушек</li>
+          <li><b>Карман для мелков</b> с губкой-стирателем на борту</li>
+          <li>Широкое устойчивое основание, анти-тип анкер, <b>ASTM F963</b></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h4>Позиционирование и экономика</h4>
+        <ul>
+          <li>Розница: <span class="big">$89&ndash;99</span></li>
+          <li>Коридор: верх среднего сегмента (выше generic-комбо $60&ndash;90, ниже воздуха $100+)</li>
+          <li>COGS массив: <b>$30&ndash;35</b> · referral 15% + FBA</li>
+          <li>Вклад на юнит: <b>~$25&ndash;28</b>, маржа до рекламы <b>~30%</b></li>
+          <li>3 расцветки: береза · sage+дерево · белый+дерево</li>
+          <li>Ключевые слова: montessori bookshelf, kids bookshelf and toy storage, kids activity station</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PRODUCT -->
+<section id="product"><div class="wrap">
+  <p class="eyebrow">Наш продукт · концепт-визуализация</p>
+  <h2>Как это выглядит</h2>
+  <p class="sub">Изображения это концепт-визуализация для проработки внешнего вида, не финальный рендер. Показывают компоновку: витрина книг, меловая доска, ящики для игрушек, карман для мелков, откидной столик.</p>
+
+  <figure class="bigshot">
+    <img src="our-product/gen/hero-honey-01.png" alt="STEADYNEST Story Studio, натуральная береза">
+    <figcaption>Базовая модель, натуральная береза. Слева 3 яруса книжной витрины, справа большая меловая доска, снизу два холщовых ящика для игрушек, на борту карман с мелками и губкой.</figcaption>
+  </figure>
+
+  <div class="duo">
+    <figure>
+      <img src="our-product/gen/angle-tray-01.png" alt="Откидной столик">
+      <figcaption>V2: откидной столик-трансформер выдвинут, полка становится рабочей поверхностью для рисования.</figcaption>
+    </figure>
+    <figure>
+      <img src="our-product/gen/scene-chalk-01.png" alt="Ребенок рисует на доске">
+      <figcaption>Ежедневное использование: доска превращает полку в творческую станцию, а не пассивное хранилище.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="bigshot" style="margin-top:16px">
+    <img src="our-product/gen/trio-colors-01.png" alt="Три расцветки">
+    <figcaption>Три расцветки под тренды детских: натуральная береза, sage-зеленый с деревом, теплый белый с деревом. Вертикальная компоновка с меловыми ярусами между полками.</figcaption>
+  </figure>
+
+  <div class="shots">
+    <figure>
+      <img src="our-product/gen/main-white-01.png" alt="Главное фото листинга">
+      <figcaption>Вариант главного фото листинга на белом фоне</figcaption>
+    </figure>
+    <figure>
+      <img src="our-product/gen/hero-sage-01.png" alt="Sage расцветка">
+      <figcaption>Расцветка sage + дерево, компоновка «доска сверху»</figcaption>
+    </figure>
+    <figure>
+      <img src="our-product/gen/scene-read-01.png" alt="Ребенок берет книгу">
+      <figcaption>Front-facing доступ: ребенок сам достает книгу</figcaption>
+    </figure>
+    <figure>
+      <img src="our-product/gen/detail-tray-01.png" alt="Карман для мелков">
+      <figcaption>Деталь: карман для цветных мелков и губки</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<!-- VERDICT -->
+<section id="verdict"><div class="wrap">
+  <p class="eyebrow">Вердикт</p>
+  <h2>Идти или нет</h2>
+  <div class="verdictbox">
+    <p class="big">Движок по нише в лоб: <span style="color:var(--orange)">MAYBE</span>. С нашей дифференциацией: <span class="g">GO</span> в узкий премиум-коридор.</p>
+    <p style="color:var(--muted); margin:0; max-width:74ch">Ниша растет (+214%), но бюджетный сегмент закрыт review-барьером Humble Crew, поэтому вход «в лоб» дает MAYBE. Рабочая гипотеза одна и она проверяемая: <b>верх среднего сегмента $89&ndash;99</b>, где конкуренты слабы по отзывам, а деньги уже есть. Три подтвержденных данными разрыва (ёмкость, качество, отсутствие ежедневной функции) закрываются одним продуктом с меловой доской.</p>
+    <ul>
+      <li><b>За:</b> растущий спрос, ясная и повторяющаяся боль ёмкости на всех ценах, свободная поляна функции (доска = 3 отзыва у единственного игрока), слабые generic-конкуренты в премиуме, консолидация в пользу качества.</li>
+      <li><b>Против:</b> движок дал low confidence, бюджетный объем недоступен, нужен solid-wood COGS и premium-исполнение, объем премиума меньше бюджета.</li>
+      <li><b>Следующий шаг:</b> подтвердить SV суб-тира через Cerebro по SpaceAid и GITAWUSA, зафиксировать габариты под «40+ книг», сделать образец из массива, проверить экономику при $89 с реальными FBA-фи и весом.</li>
+      <li><b>Риск-контроль:</b> если SV дифференцированного коридора окажется мал, пивот в смежный запрос «kids activity station» или «montessori bookshelf with storage», где функция доски усиливает позиционирование.</li>
+    </ul>
+  </div>
+</div></section>
+
+</body>
+</html>
